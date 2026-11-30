@@ -19,7 +19,11 @@ OLD = {
  "1116135137899733": d("1116"), "1734779224290718": d("1734"),
 }
 
+import os
+B64 = json.load(open("thumbs/thumbs_b64.json")) if os.path.exists("thumbs/thumbs_b64.json") else {}
+
 def img_for(cid):
+    if cid in B64: return B64[cid]  # embedded copy: never expires
     if cid in OLD: return OLD[cid]
     if cid in TOK: return FB2 + TOK[cid]
     if cid in RAW: return RAW[cid]
@@ -63,4 +67,4 @@ rep("IC ${fmt(r.ic/r.lpv*100,0)}%", "IC ${r.icr==null?'—':fmt(r.icr,0)+'%'}")
 page = page.replace("__RANGE__", "1–18 Nov 2026").replace("__DATA__", json.dumps(rows, ensure_ascii=False))
 assert "__RANGE__" not in page and "__DATA__" not in page
 open("reports/nouf_all_ads_1-18_nov.html", "w", encoding="utf-8").write(page)
-print("written", len(page))
+print("written", len(page), "| embedded images", sum(1 for r in rows if r["img"].startswith("data:")), "of", len(rows))

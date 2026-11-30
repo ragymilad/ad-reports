@@ -12,6 +12,8 @@ accounts/
     template.html        report page (HTML/CSS/JS)
     all_ads_data.py      ad metrics pulled from Meta (1-18 Nov 2026)
     all_imgs.py          creative_id -> thumbnail link
+    fetch_thumbs.py      downloads + shrinks the thumbnails
+    thumbs/thumbs_b64.json   embedded images used by the build
     build_all.py         builds reports/nouf_all_ads_1-18_nov.html
     build.py, build_nov.py   helpers that hold the thumbnail links of the first 20 ads
     reports/             finished HTML reports
@@ -30,13 +32,14 @@ python3 build_all.py
 ## Notes
 
 - Funnel rates are taken against landing page views, so they never exceed 100%. ROAS = purchase value / spend.
-- Thumbnail links come from Meta and expire. Open a freshly built report in Chrome; if an image shows
-  "Preview unavailable", rebuild with fresh links.
-- Video / Reel thumbnails only come as 64px images from the Meta connector, so they look blurry.
+- Images are embedded inside the HTML (base64, from `thumbs/thumbs_b64.json`), so the report works offline and never expires.
+- To refresh images for a new period: put new links in `all_imgs.py`, run `python3 fetch_thumbs.py` on a machine that can reach
+  facebook.com (it writes `thumbs/*.jpg`), pack them into `thumbs/thumbs_b64.json` ({creative_id: data-URI}), then run `build_all.py`.
+- Video / Reel thumbnails only come as 64px images from the Meta connector, so they look blurry. Their links expire within hours:
+  fetch fresh ones from `ads_get_creatives` right before downloading.
 - `build.py` and `build_nov.py` are helper modules; their own 20-ad reports are older versions.
 
 ## Next steps
 
-1. Embed the images inside each HTML file so reports never break when Meta links expire.
-2. Add TikTok and Snapchat for The Nouf Shop.
-3. Add the other client accounts as new folders under `accounts/`.
+1. Add TikTok and Snapchat for The Nouf Shop.
+2. Add the other client accounts as new folders under `accounts/`.
