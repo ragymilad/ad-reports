@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>The Nouf Shop — Top Ads by Spend (Meta, 1–18 Nov 2026)</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --mute:#6b7685; --line:#e6e9ee; --good:#16794c; --bad:#b42318; --accent:#0f5c4d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:24px 28px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  .sub { color:var(--mute); font-size:13px; }
+  .kpis { display:flex; flex-wrap:wrap; gap:12px; padding:12px 28px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; min-width:130px; }
+  .kpi b { display:block; font-size:20px; }
+  .kpi span { color:var(--mute); font-size:12px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:6px 28px 14px; }
+  select, button { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(232px,1fr)); gap:16px; padding:0 28px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .thumb { position:relative; aspect-ratio:4/5; background:#e9ecf0; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb .ph { position:absolute; inset:0; display:none; align-items:center; justify-content:center; color:var(--mute); font-size:12px; text-align:center; padding:12px; }
+  .tag { position:absolute; left:8px; bottom:8px; background:rgba(20,26,34,.78); color:#fff; font-size:11px; padding:3px 8px; border-radius:6px; }
+  .st { position:absolute; right:8px; top:8px; font-size:11px; padding:3px 8px; border-radius:999px; background:#fff; border:1px solid var(--line); }
+  .st.on { color:var(--good); border-color:#bfe3d0; }
+  .body { padding:10px 12px 12px; }
+  .nm { font-weight:600; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .camp { color:var(--mute); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:8px; }
+  .row { display:flex; justify-content:space-between; font-size:12.5px; padding:2px 0; }
+  .row span:first-child { color:var(--mute); }
+  .hl { background:#f1f7f5; border-radius:8px; padding:6px 8px; margin:6px 0; }
+  .hl .row span:last-child { font-weight:700; }
+  .funnel { margin-top:8px; border-top:1px dashed var(--line); padding-top:8px; }
+  .fs { display:grid; grid-template-columns:78px 1fr 44px; gap:6px; align-items:center; font-size:11.5px; padding:1.5px 0; }
+  .fs .lab { color:var(--mute); }
+  .fs .track { height:7px; background:#edf0f3; border-radius:4px; overflow:hidden; }
+  .fs .fill { height:100%; background:var(--accent); }
+  .fs .n { text-align:right; font-variant-numeric:tabular-nums; }
+  .rates { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .rate { font-size:11px; background:#f3f5f8; border-radius:6px; padding:2px 6px; color:#3a4656; }
+  .foot { padding:0 28px 28px; color:var(--mute); font-size:12px; max-width:1100px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The Nouf Shop — Top Ads by Spend</h1>
+  <div class="sub">Meta · ad account 752815865670653 · 1–18 Nov 2026 · top 20 ads by spend · USD · purchase funnel per creative</div>
+</header>
+<div class="kpis" id="kpis"></div>
+<div class="bar">
+  <label>Sort by
+    <select id="sort">
+      <option value="spend">Amount spent</option>
+      <option value="pur">Purchases</option>
+      <option value="roas">ROAS</option>
+      <option value="cpp">Cost per purchase (low first)</option>
+      <option value="cvr">Purchase conv. rate (of LPV)</option>
+    </select>
+  </label>
+  <label>Show
+    <select id="flt">
+      <option value="all">All ads</option>
+      <option value="ACTIVE">Active only</option>
+    </select>
+  </label>
+</div>
+<div class="grid" id="grid"></div>
+<div class="foot">
+  Funnel counts are Meta-attributed events (landing page views, adds to cart, checkouts initiated, purchases). Rates are taken against landing page views so they never exceed 100%.
+  ROAS = purchase conversion value ÷ spend. Status shows the effective delivery status (paused = the ad, ad set or campaign is off).
+  Thumbnails load from Meta's servers when you open this page; if one shows a placeholder, the link has expired — regenerate the report.
+</div>
+<script>
+const DATA = [{"name": "Carousel 2 | Silk Scarf w/clips | Dynamic", "status": "ACTIVE", "camp": "Silk Scarf w/clips | KW,QA,UAE | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQI8vJHmvrTVy0AfHEIgqxUr00hs3ifDagNOe5vl92-KO4NZwD3zOzaiPTnyp2_LoMYmVkMwxrlsAjHbrq1yBSJmHoARP8MAZerM5sTjlI2dZto3C4u2zk0lsjEww7g54E8GLXbw7HjVwZaNrcHVm2bj", "spend": 145.08, "imp": 9166, "cpm": 15.83, "ctr": 2.72, "clicks": 146, "lpv": 223, "atc": 83, "ic": 11, "pur": 11, "val": 1196.73, "api_roas": 8.248759, "cpp": 13.19, "plays": null, "thru": null}, {"name": "Carousel 2 | Silk Scarf w/clips | Dynamic", "status": "ACTIVE", "camp": "Silk Scarf w/clips | KW,QA,UAE | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQJeyJ6x5BtdZ4dD6S2H4t2bXevhHxg-o6eZeQ7rAmrgCeS8L4Vu30TIYsi-RQDbPVQcedHNE7TwfZs8rWsoEOGQ2Rm71E2gKhLRYl5CCEur1cOrCFuKxMEIlFgOXykOCArI20JRF8VIibhXGtsHCk54", "spend": 140.0, "imp": 8836, "cpm": 15.84, "ctr": 3.08, "clicks": 161, "lpv": 165, "atc": 61, "ic": 9, "pur": 12, "val": 1331.45, "api_roas": 9.510357, "cpp": 11.67, "plays": null, "thru": null}, {"name": "IG | 5-Nov26 | Princess Turban | Carousel", "status": "ACTIVE", "camp": "Mix Hijabs | KW,QA,SA | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQLKGgg3WvED-LDSrEmEWzPniJoh2IfBeCmsWdKV-o3DLP95ojM5rGePhPGn3E0C8LTSVvGqTfd9CngTI7zqSAZ6XSpeXankOJi_ElcT9WuBJmHiWteTTamqou8n2ryolLh9G_2KLAidv-hobvIbpvX-", "spend": 130.91, "imp": 6728, "cpm": 19.46, "ctr": 2.21, "clicks": 97, "lpv": 98, "atc": 62, "ic": 14, "pur": 9, "val": 1152.01, "api_roas": 8.800015, "cpp": 14.55, "plays": null, "thru": null}, {"name": "Carousel 3 | Silk Scarf w/clips", "status": "ACTIVE", "camp": "Silk Scarf w/clips | KW,QA,UAE | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQLjsroKufvdN0nWl70ceXVzhAWkCgmkQhauXzztqMhqjJLGVdgsZC-uc91ZpyhMriasG9SD_MslWJoae5dYTfCrxIOcwQnx0pNd50mcVefOv1LTRrZMUwBlwm5ZZcCKO8Xda8YdtLrrJP51zQIF8fBd", "spend": 110.41, "imp": 7764, "cpm": 14.22, "ctr": 1.53, "clicks": 86, "lpv": 86, "atc": 42, "ic": 13, "pur": 13, "val": 946.47, "api_roas": 8.572321, "cpp": 8.49, "plays": null, "thru": null}, {"name": "IG | 22-Jun26 | Modest Burkini | Reel", "status": "CAMPAIGN_PAUSED", "camp": "Modest Burkini | KW | Cold", "type": "Video", "img": "https://scontent-ord5-1.xx.fbcdn.net/v/t15.5256-10/727689478_1710029310187376_8815922600071214454_n.jpg?_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=vTjKmfMiUYQQ7kNvwETWNN2&_nc_oc=AdpJcVS9h0uBYlqKVf8PoI2IJb-r5hIk3Q4Ale6HSNwVnu3ODj4R7FrovTbpzBtk9Zw&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&edm=AEZPnVgEAAAA&_nc_gid=XMC7PDT1gmHkM2GHB7pI5A&_nc_tpa=Q5bMBQJV-IDMx7lqFUBTsscibc9fq9diWivjD0Jb_NdD_WX1n7LI7LD6rDECLD3ipxNwR-WzTtsV99Sawg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQR4lfe56yhz6cesplOCboTH3r2xSGdOHNJ_V6pX8J6cqw&oe=6B04EC33", "spend": 90.6, "imp": 7460, "cpm": 12.14, "ctr": 0.58, "clicks": 31, "lpv": 28, "atc": 31, "ic": 12, "pur": 8, "val": 536.98, "api_roas": 5.926932, "cpp": 11.33, "plays": 6718, "thru": 316}, {"name": "Carousel | Bamboo Shawl | Brown", "status": "CAMPAIGN_PAUSED", "camp": "Mix Hijab (Brown) | KW & UAE", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQLGRtcRLqBhMeY4IeU957Tf-fMfmWf95FvI6U8mj_-_WfZ3Ri_g-J0_tngc40SOgh878OcOPSJsRwnp3thuGR4cYYTsBW3NyU5yOAN2lZBBAUc4UK1YupBMtw5J9eYuf6HQVrmqMPLOBJ0SsxD3dBHd", "spend": 73.44, "imp": 5695, "cpm": 12.9, "ctr": 1.88, "clicks": 67, "lpv": 62, "atc": 45, "ic": 8, "pur": 7, "val": 819.39, "api_roas": 11.157271, "cpp": 10.49, "plays": null, "thru": null}, {"name": "IG | 29-Oct26 | Striped shawl hijab | Image", "status": "PAUSED", "camp": "Mix Hijabs | KW,QA,SA | Cold", "type": "Image", "img": "https://www.facebook.com/ads/image/?d=AQJNnHS1a0KlnYHM8mNrwzKpjzfmAjdo-iSBrQfp7g4FpUe3gZMePLXphkzXKTPFOKxOHlW3mrW470w-CouMosSnnMpt2DRCkUl8FuB2vwZEQ6IZEZ-VPfQFLyLzJi2xVlExZ-b3_0r6rmigOktLcbNY", "spend": 65.36, "imp": 5304, "cpm": 12.32, "ctr": 3.07, "clicks": 120, "lpv": 126, "atc": 44, "ic": 17, "pur": 4, "val": 229.47, "api_roas": 3.510863, "cpp": 16.34, "plays": null, "thru": null}, {"name": "IG | 10-Nov26 | Linen Shawl | Existing Post", "status": "ACTIVE", "camp": "Existing Post | KW,QA | Cold", "type": "Post", "img": "https://www.facebook.com/ads/image/?d=AQIwVB6Ad7kzumGbcRCE48FsmkFuhKU9XqXHf4-tHTOxP92t0L2zS3CQfiQpWOCyrTZVyfRlVBlago4vEY9nN2VK0NMAmJgiCQdOLCX9D7f_wqfNjgwgYPkd9LSbchc3ql9hCWcGYwBdNmXvPVuoQZS9", "spend": 56.28, "imp": 5422, "cpm": 10.38, "ctr": 2.73, "clicks": 100, "lpv": 106, "atc": 72, "ic": 9, "pur": 8, "val": 792.03, "api_roas": 14.073028, "cpp": 7.04, "plays": null, "thru": null}, {"name": "IG | 29-Oct26 | Striped shawl hijab | Image", "status": "ACTIVE", "camp": "Mix Hijabs | KW,QA,SA | Cold", "type": "Image", "img": "https://www.facebook.com/ads/image/?d=AQIMcWbR5mTVRHst7k0hnWF7XrPC9W_TYLfUL521GpNT2jR4MxBFquyo4c36OPrQh2o8ec0hA6yXRl2Mn4sITh7Hu_YnapoJ2z6Z6UeMbv9eLt9yeera4B-143axDO5iTgpJArW4OiHSJMmjE_mO43RV", "spend": 56.11, "imp": 3431, "cpm": 16.35, "ctr": 1.78, "clicks": 45, "lpv": 55, "atc": 91, "ic": 9, "pur": 6, "val": 616.08, "api_roas": 10.979861, "cpp": 9.35, "plays": null, "thru": null}, {"name": "IG | 10-Oct26 | Hijab Protector | Reel", "status": "ADSET_PAUSED", "camp": "Hijab Protector | KW,QA", "type": "Video", "img": "https://scontent-ord5-1.xx.fbcdn.net/v/t15.5256-10/867528810_1777119046837738_5029413313348513649_n.jpg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=ICyedNGM7D4Q7kNvwEbFwOk&_nc_oc=AdpkUjBmbmyxZFUGybQfWwEsH1xu4TuoZvHa6BrwyCI6rwz0qjrZ3XPRQOHyoMXd5Jw&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&edm=AEZPnVgEAAAA&_nc_gid=XMC7PDT1gmHkM2GHB7pI5A&_nc_tpa=Q5bMBQICZcDtpYZLZnbm4T5BN7hFr7M_eKkVu17XPEftG4AlRfnh3I3xPRZuzD1vpqAqSyEHJrXzrsxbEg&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQRJ27_Ap7W8t9U7W2VXfTfVAK-LoENCPArsRDBKo-6e5g&oe=6B04EF1F", "spend": 52.8, "imp": 3831, "cpm": 13.78, "ctr": 0.86, "clicks": 25, "lpv": 27, "atc": 38, "ic": 6, "pur": 3, "val": 504.17, "api_roas": 9.548674, "cpp": 17.6, "plays": 3403, "thru": 152}, {"name": "IG | 14-Oct26 | Hijab Protector | Image", "status": "PAUSED", "camp": "Hijab Protector | KW,QA", "type": "Image", "img": "https://www.facebook.com/ads/image/?d=AQIItfTxThxAhJzzPS7rGWT8Md0K4xEI8l0JxHS2kNnDGp7Zsh_GkRUckkCchLwNOScDDRVicwLP8QjINNp9S03XC5H9rbGqlU02f0wqDnvCx4Lhwl2RlhxJV3LHWe7F523IJyKetMhxjHWB7iboI-V_", "spend": 52.45, "imp": 4895, "cpm": 10.72, "ctr": 1.68, "clicks": 57, "lpv": 66, "atc": 41, "ic": 12, "pur": 1, "val": 41.8, "api_roas": 0.796949, "cpp": 52.45, "plays": null, "thru": null}, {"name": "IG | Carousel | Omra Abaya", "status": "CAMPAIGN_PAUSED", "camp": "Abaya Hijab & Omra Abaya | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQLe3mVkoWUNdQSVlq_ZmAvzvXWJrDKVL22cGIzxDkmv2H_tY2_HWgi6BsA4EE1-Wkx-QjfNFMeIQ8Glr63Y7_2yZS52NEojVGCKVJ5B9sPIFKDOvsoP9ADUy2pxbg7_sebw9IZVJ9CEif3qJ1nRWCc2", "spend": 50.32, "imp": 3333, "cpm": 15.1, "ctr": 2.1, "clicks": 57, "lpv": 54, "atc": 21, "ic": 6, "pur": 3, "val": 232.54, "api_roas": 4.621224, "cpp": 16.77, "plays": null, "thru": null}, {"name": "Carousel 1 | Silk Scarf w/clips | Dynamic", "status": "ACTIVE", "camp": "Silk Scarf w/clips | KW,QA,UAE | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQI6ER0RVH0myWYWPwFVRsVMYKjp6K7jADr0bNLGDQHYHWrbuQ_IunLCBmjNZNiDKlnmSaALRbOf2ZGxOULQIxAQxpwxvt2tQM81JomC772mTRQo1BDa71NMRSZCFM5bNrBKj8808Ev1rPq3bQ3MOm4o", "spend": 47.74, "imp": 2695, "cpm": 17.71, "ctr": 1.52, "clicks": 22, "lpv": 26, "atc": 12, "ic": 4, "pur": 6, "val": 389.6, "api_roas": 8.160871, "cpp": 7.96, "plays": null, "thru": null}, {"name": "IG | 20-Oct26 | Hijabs | Existing Post", "status": "CAMPAIGN_PAUSED", "camp": "Autumn Posts | KW & QA | Cold", "type": "Post", "img": "https://www.facebook.com/ads/image/?d=AQLNHgqq78ixHBF74AupyoGsmZcjHFkt8IxhouT-UnuN0Y7Z6p1cms4hukqEHohptNcTIzqdd0RDjQkigWXTiu3yz2cVaSIfXnivogpVMACDgXsyj1baQp5GOtn7XVlXcP1ZweY9n8D_Y7YEAcIGL0TY", "spend": 42.9, "imp": 3143, "cpm": 13.65, "ctr": 2.51, "clicks": 54, "lpv": 57, "atc": 49, "ic": 9, "pur": 0, "val": 0.0, "api_roas": 0.0, "cpp": null, "plays": null, "thru": null}, {"name": "IG | 5-Nov26 | Princess Turban | Carousel (copy)", "status": "ACTIVE", "camp": "Mix Hijabs | KW,QA,SA | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQJ8YpDeOoavDmFXFTBtT4Cvn6PUqdIBYHDRMlyklTPFBQYuX3aUvX7jsrL9NN_InFapNvBlEeZLHc8xjd_MmaIBZCHBqGyHXUb-dP8Wiie4QT8S_f7nvWVDaXNQmBPQkT4vjOBQb7qC8OK-e53LOLj3", "spend": 35.96, "imp": 2589, "cpm": 13.89, "ctr": 1.93, "clicks": 35, "lpv": 31, "atc": 14, "ic": 3, "pur": 3, "val": 292.33, "api_roas": 8.12931, "cpp": 11.99, "plays": null, "thru": null}, {"name": "IG | 6-May26 | Carousel | Shash mini", "status": "PAUSED", "camp": "Mix | KW | Broad", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQJv95UJJN-G6-rpHcrEEh6c-PWy4Mcd2JetC_QDo8jpUM_OKOoMphj2qNBdnJIkl0dY8WYe8IFknNfohLNEvpD0LbuH9QA_-B-sK0Za_OWOp3puMnZ4Rlh6_IFzVuqZBWFooZdYSXBN-12nwlyO1bkY", "spend": 32.41, "imp": 2543, "cpm": 12.74, "ctr": 2.91, "clicks": 56, "lpv": 69, "atc": 66, "ic": 5, "pur": 3, "val": 186.45, "api_roas": 5.752854, "cpp": 10.8, "plays": null, "thru": null}, {"name": "IG | 18-Oct26 | Modest Burkini | Carousel", "status": "PAUSED", "camp": "Modest Burkini | KW | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQKVXhmNExscbWca1wFLUar05Lk31r6fArtCzuF95fArDLIbv9nkY_QfPgvnAv_X9j-2MqLF_9FlWAU3a9q5ZFacphzxgSLq9tT2JRBuO-8yy783MDqfwtBrFqkb6ZzVJxlAaZK95N7-oVBlZlV5dSON", "spend": 31.25, "imp": 2632, "cpm": 11.87, "ctr": 1.98, "clicks": 32, "lpv": 30, "atc": 9, "ic": 5, "pur": 1, "val": 149.53, "api_roas": 4.78496, "cpp": 31.25, "plays": null, "thru": null}, {"name": "IG | 9-Nov26 | Cashmere Shawl | Reel", "status": "PAUSED", "camp": "Existing Post | KW,QA | Cold", "type": "Video", "img": "https://scontent-ord5-1.xx.fbcdn.net/v/t15.5256-10/899617622_1769612064143569_1831006443190225818_n.jpg?_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_ohc=_C9ZSE-Lk2QQ7kNvwE3evm4&_nc_oc=Adrf4EjFvTV9THp_j2yJav3M_OmnGWtTwwKoW_TpTvuPdjJ5flr-lOD2dzSJrmARM-A&_nc_zt=23&_nc_ht=scontent-ord5-1.xx&edm=AEZPnVgEAAAA&_nc_gid=UjR0-sKgaXhIN4Czg9Lvgg&_nc_tpa=Q5bMBQKLrso0q2txj8n14_nu9kuV_FLEQIa6sz7ZpHovk1Oaql20ZpR941MlgzmdCgbcJYax0ucGbCC2ow&stp=c0.5000x0.5000f_dst-emg0_p64x64_q75_tt6&ur=a7ce7f&_nc_sid=58080a&oh=00_AQTI6C5ROLc4T6E0cnaNeXoFRlG2Bn3TebgZp-05LTfPOQ&oe=6B04D326", "spend": 27.35, "imp": 2330, "cpm": 11.74, "ctr": 2.96, "clicks": 61, "lpv": 64, "atc": 39, "ic": 5, "pur": 2, "val": 99.5, "api_roas": 3.638026, "cpp": 13.68, "plays": 2268, "thru": 117}, {"name": "IG | 17-Aug26 | Standard Abaya Hijab", "status": "PAUSED", "camp": "Abaya Hijab & Omra Abaya | Cold", "type": "Post", "img": "https://www.facebook.com/ads/image/?d=AQKxIQ-VR4n0wpcS4WSDBg8lS-5hDWKQvnhRjB3l5X9A_XbbLj4Q7JjVHnVxt_BVvc9qdoI04WYFr4C8Q1iWXTHAJWXvi8ZRr2D7AAAXK4RoTOMm-zPrW2L01G3PW22fiYIdvuRf_bd4L1-qdfhaZnzN", "spend": 26.08, "imp": 1620, "cpm": 16.1, "ctr": 1.91, "clicks": 19, "lpv": 21, "atc": 0, "ic": 1, "pur": 1, "val": 62.59, "api_roas": 2.399923, "cpp": 26.08, "plays": null, "thru": null}, {"name": "IG | 5-Nov26 | Shawl Hijabs | Carousel", "status": "PAUSED", "camp": "Mix Hijabs | KW,QA,SA | Cold", "type": "Carousel", "img": "https://www.facebook.com/ads/image/?d=AQJK2Ezo-TFeEYklyHwIEdVtug5W1loxb-YhcJW4nRGCDXBHFJ7rYPkqtxqfPKP5SKbWKY8LM-E4mJGHKpMB2zhdN4M1SWZyV4ctHMlIvz48OMn7ItFenf03EmmBDz_tfPNuHUVxtft5tFvy70J45egM", "spend": 24.2, "imp": 1179, "cpm": 20.53, "ctr": 2.37, "clicks": 20, "lpv": 23, "atc": 7, "ic": 1, "pur": 1, "val": 80.87, "api_roas": 3.341736, "cpp": 24.2, "plays": null, "thru": null}];
+const fmt = (n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+DATA.forEach(r=>{ r.roas=r.val/r.spend; r.cvr=r.pur/r.lpv*100; r.cpp=r.pur?r.spend/r.pur:null; });
+
+function kpis(list){
+  const s=list.reduce((a,r)=>a+r.spend,0), v=list.reduce((a,r)=>a+r.val,0), p=list.reduce((a,r)=>a+r.pur,0), i=list.reduce((a,r)=>a+r.imp,0);
+  const items=[["Spend","$"+fmt(s,2)],["Purchases",fmt(p)],["Purchase value","$"+fmt(v,2)],["ROAS",fmt(v/s,2)+"x"],["Cost / purchase","$"+fmt(s/p,2)],["Impressions",fmt(i)]];
+  document.getElementById('kpis').innerHTML=items.map(([k,x])=>`<div class="kpi"><b>${x}</b><span>${k}</span></div>`).join('');
+}
+function step(lab,n,max){ const w=Math.max(2,Math.min(100,n/max*100)); return `<div class="fs"><span class="lab">${lab}</span><div class="track"><div class="fill" style="width:${w}%"></div></div><span class="n">${fmt(n)}</span></div>`; }
+function card(r){
+  const on=r.status==='ACTIVE';
+  const max=Math.max(r.lpv,r.clicks,r.atc,1);
+  const vid = r.plays ? `<div class="row"><span>Video plays</span><span>${fmt(r.plays)} · ThruPlay ${fmt(r.thru/r.plays*100,1)}%</span></div>` : '';
+  return `<div class="card">
+    <div class="thumb"><img loading="lazy" referrerpolicy="no-referrer" src="${r.img}" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="ph">Preview unavailable</div>
+      <span class="tag">${r.type}</span><span class="st ${on?'on':''}">${on?'Active':'Paused'}</span></div>
+    <div class="body">
+      <div class="nm" title="${r.name}">${r.name}</div>
+      <div class="camp" title="${r.camp}">${r.camp}</div>
+      <div class="hl">
+        <div class="row"><span>Amount spent</span><span>$${fmt(r.spend,2)}</span></div>
+        <div class="row"><span>ROAS</span><span>${fmt(r.roas,2)}x</span></div>
+        <div class="row"><span>Purchases</span><span>${fmt(r.pur)}${r.cpp==null?' · none':' · $'+fmt(r.cpp,2)+' each'}</span></div>
+      </div>
+      <div class="row"><span>CTR (all)</span><span>${fmt(r.ctr,2)}%</span></div>
+      <div class="row"><span>CPM</span><span>$${fmt(r.cpm,2)}</span></div>
+      ${vid}
+      <div class="funnel">
+        ${step('Link clicks',r.clicks,max)}${step('Landing views',r.lpv,max)}${step('Add to cart',r.atc,max)}${step('Checkout',r.ic,max)}${step('Purchase',r.pur,max)}
+        <div class="rates"><span class="rate">ATC ${fmt(r.atc/r.lpv*100,0)}%</span><span class="rate">IC ${fmt(r.ic/r.lpv*100,0)}%</span><span class="rate">Buy ${fmt(r.cvr,1)}%</span></div>
+      </div>
+    </div></div>`;
+}
+function render(){
+  const k=document.getElementById('sort').value, f=document.getElementById('flt').value;
+  let list=DATA.filter(r=>f==='all'||r.status===f);
+  list=[...list].sort((a,b)=> k==='cpp'? (a.cpp??1e9)-(b.cpp??1e9) : b[k]-a[k]);
+  kpis(list);
+  document.getElementById('grid').innerHTML=list.map(card).join('');
+}
+document.getElementById('sort').onchange=render; document.getElementById('flt').onchange=render; render();
+</script>
+</body>
+</html>
